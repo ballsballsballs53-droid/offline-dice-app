@@ -4,30 +4,58 @@
   min-width: 10rem;
 }
 
-#diceContainer.dice-blurred {
-  filter: blur(9px);
+#slowRevealBtn {
+  width: max-content !important;
+  min-width: min(178px, 100%);
+  white-space: nowrap;
 }
 
-#diceContainer .dice-slow-reveal {
-  animation: dice-appear 200ms ease-out both;
+.dice-blur-enabled .app-brand img,
+.dice-blur-enabled #mainHeaderTitle,
+.dice-blur-enabled .game-center > .controls select,
+.dice-blur-enabled #diceContainer .die {
+  filter: blur(13px);
 }
 
-@keyframes dice-appear {
-  from { opacity: 0; }
-  to { opacity: 1; }
+#blurToggleBtn[aria-pressed="true"] {
+  background: #15803d !important;
+  border-color: #28b565 !important;
+  color: #fff !important;
+}
+
+#rollOverlay {
+  background-image: var(--app-background, none);
+}
+
+#overlayDiceContainer .die-color-revealed {
+  background-color: var(--revealed-color) !important;
+}
+
+#newsTickerText:not(.ticker-paused) {
+  animation-duration: 21s !important;
 }
 
 .vip-streamer-notice {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
   margin: 0.9rem 0;
-  border-radius: 0.75rem;
+  border-radius: 0.875rem;
   padding: 0.8rem 1rem;
   background: #fff;
-  color: #161616;
+  color: #111;
+  font: 500 0.875rem/1.4 Fredoka, system-ui, sans-serif;
   text-align: center;
 }
 
+.vip-notice-pin {
+  flex: none;
+  font-size: 1.1rem;
+}
+
 .vip-streamer-notice a {
-  color: #3335aa;
+  color: #493bff;
+  font-weight: 700;
   text-decoration: underline;
 }
 

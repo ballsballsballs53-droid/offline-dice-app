@@ -73,14 +73,17 @@ function configureRollToggle(button,label,onChange){
 }
 configureRollToggle(slowReveal,'SLOW REVEAL');
 configureRollToggle(blurDice,'BLUR',enabled=>{
-  el('diceContainer').classList.toggle('dice-blurred',enabled);
+  document.body.classList.toggle('dice-blur-enabled',enabled);
 });
 el('rollBtn').onclick=()=>{
   const audio=el('diceRollAudio');
   const results=Array.from({length:Number(el('diceCount').value)},()=>colors[pick(6)]);
   const button=el('rollBtn'), overlay=el('rollOverlay'), stage=el('overlayDiceContainer');
   const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const stagger=slowReveal.getAttribute('aria-pressed')==='true'&&!reduceMotion;
+  const stagger=slowReveal.getAttribute('aria-pressed')==='true';
+  const revealInterval=350;
+  let revealStarted=false;
+  let audioFinished=false;
   let revealed=false;
   let fallback;
   let frame;
@@ -88,12 +91,8 @@ el('rollBtn').onclick=()=>{
     if(revealed)return;
     revealed=true;
     overlay.classList.add('hidden');
-    el('diceContainer').replaceChildren(...results.map(([name,color],index)=>{
+    el('diceContainer').replaceChildren(...results.map(([name,color])=>{
       const wrap=document.createElement('div');wrap.className='die-wrapper dice-result-reveal';
-      if(stagger){
-        wrap.classList.add('dice-slow-reveal');
-        wrap.style.animationDelay=(index*350)+'ms';
-      }
       const face=document.createElement('div');face.className='die';face.style.backgroundColor=color;
       const pip=document.createElement('div');pip.className='die-dot';face.append(pip);
       const label=document.createElement('div');label.className='die-label';label.style.color=color;label.textContent=name;
@@ -102,27 +101,55 @@ el('rollBtn').onclick=()=>{
     el('rollsTodayCount').textContent=++rolls;
     void saveRollProof(results);recentRolls.unshift(results);if(recentRolls.length>25)recentRolls.pop();
     renderHistory();
+    unlock();
+  }
+  function unlock(){
+    if(revealed&&audioFinished){
+      button.disabled=false;
+      el('diceCount').disabled=false;
+    }
+  }
+  function beginReveal(){
+    if(revealStarted)return;
+    revealStarted=true;
+    if(!stagger){
+      reveal();
+      return;
+    }
+    const dice=[...stage.children];
+    let index=0;
+    function revealNextDie(){
+      const die=dice[index];
+      die.classList.remove('initial-shake');
+      die.style.setProperty('--revealed-color',results[index][1]);
+      die.classList.add('die-color-revealed');
+      index++;
+      if(index<dice.length)setTimeout(revealNextDie,revealInterval);
+      else setTimeout(reveal,revealInterval);
+    }
+    revealNextDie();
   }
   function finish(){
     clearTimeout(fallback);
     cancelAnimationFrame(frame);
     audio.removeEventListener('ended',finish);
     audio.removeEventListener('error',finish);
-    reveal();
-    button.disabled=false;el('diceCount').disabled=false;
+    audioFinished=true;
+    beginReveal();
+    unlock();
   }
   function followAudio(){
-    if(audio.currentTime>=rollImpactTime){reveal();return;}
+    if(audio.currentTime>=rollImpactTime){beginReveal();return;}
     frame=requestAnimationFrame(followAudio);
   }
   button.disabled=true;el('diceCount').disabled=true;
-  if(!reduceMotion){
+  if(stagger||!reduceMotion){
     let message=pick(rollMessages.length-(previousRollMessage<0?0:1));
     if(previousRollMessage>=0&&message>=previousRollMessage)message++;
     previousRollMessage=message;
     el('overlayTitle').textContent=rollMessages[message];
     stage.replaceChildren(...results.map(()=>{
-      const die=document.createElement('div');die.className='big-die initial-shake';
+      const die=document.createElement('div');die.className=reduceMotion?'big-die':'big-die initial-shake';
       const dot=document.createElement('div');dot.className='big-die-dot';die.append(dot);return die;
     }));
     overlay.classList.remove('hidden');

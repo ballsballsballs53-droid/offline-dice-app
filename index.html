@@ -1184,7 +1184,7 @@
       }
     }
   </style>
-<style>.source-hidden-gameIdDisplay,.source-hidden-usersOnlineCount,.source-hidden-openVipLoginBtn,.source-hidden-langDropupBtn,.source-hidden-selectedItemBtn,.source-hidden-leftStreamerList,.source-hidden-rightStreamerList,.source-hidden-newsTickerText,#bgSelect,.global-goal-card,.counter-row,#vipLoginOverlay,#winnerModal,#resetNoticeModal,#headerVipBadge,#externalVipBanner,#wheelThemeSelect,#wheelDurationSelect,#wheelEasingSelect,#wheelSoundToggle,#wheelVolumeSlider,#wheelShowWinnerPopup,#wheelAutoDeduplicateToggle{display:none!important}.app-brand{text-align:center;color:white;font:700 clamp(28px,5vw,50px) Fredoka,system-ui;margin:14px 0}label:has(>#wheelThemeSelect),label:has(>#wheelDurationSelect),label:has(>#wheelEasingSelect),label:has(>#wheelSoundToggle),label:has(>#wheelVolumeSlider),label:has(>#wheelShowWinnerPopup),label:has(>#wheelAutoDeduplicateToggle){display:none!important}</style><link rel="stylesheet" href="refinements.css?v=streamer-controls">  <link rel="stylesheet" href="roll-controls.css">
+<style>.source-hidden-gameIdDisplay,.source-hidden-usersOnlineCount,.source-hidden-openVipLoginBtn,.source-hidden-langDropupBtn,.source-hidden-selectedItemBtn,.source-hidden-leftStreamerList,.source-hidden-rightStreamerList,.source-hidden-newsTickerText,#bgSelect,.global-goal-card,.counter-row,#vipLoginOverlay,#winnerModal,#resetNoticeModal,#headerVipBadge,#externalVipBanner,#wheelThemeSelect,#wheelDurationSelect,#wheelEasingSelect,#wheelSoundToggle,#wheelVolumeSlider,#wheelShowWinnerPopup,#wheelAutoDeduplicateToggle{display:none!important}.app-brand{text-align:center;color:white;font:700 clamp(28px,5vw,50px) Fredoka,system-ui;margin:14px 0}label:has(>#wheelThemeSelect),label:has(>#wheelDurationSelect),label:has(>#wheelEasingSelect),label:has(>#wheelSoundToggle),label:has(>#wheelVolumeSlider),label:has(>#wheelShowWinnerPopup),label:has(>#wheelAutoDeduplicateToggle){display:none!important}</style><link rel="stylesheet" href="refinements.css?v=streamer-controls">  <link rel="stylesheet" href="roll-controls.css?v=overlay-reveal">
 </head>
 <body><h1 class="app-brand"><img src="offline-dice-logo.png?v=2" width="2172" height="724" alt="Offline Dice"></h1>
 
@@ -1388,7 +1388,7 @@
           <span class="stretch-text" data-i18n="rollBtn">ROLL AGAIN !</span>
         </button>
 
-        <p class="vip-streamer-notice">All previous VIP streamers have been removed as part of a fresh start. To apply for VIP, join our <a href="https://discord.gg/XSNDFruwR" target="_blank" rel="noopener noreferrer">Discord server</a>.</p>
+        <p class="vip-streamer-notice"><span class="vip-notice-pin" aria-hidden="true">📌</span><span>All previous VIP streamers have been removed as part of a fresh start. To apply for VIP, join our <a href="https://discord.gg/XSNDFruwR" target="_blank" rel="noopener noreferrer">Discord server</a>.</span></p>
 
         <section id="itemCounter" class="counter-row" aria-label="Item counter"><div class="counter-side side-left"><button type="button" data-counter-change="-1">−1</button><button type="button" data-counter-change="-0.25">−0.25</button><button type="button" data-counter-change="-5">−5</button><button type="button" data-counter-change="-10">−10</button></div><div class="counter-center-wrapper"><div class="counter-picker"><button type="button" id="counterChoice" aria-expanded="false" aria-controls="counterItems"><span aria-hidden="true">▴</span><img src="basegarama.png" alt="Base Garama" width="42" height="42"></button><div id="counterItems" hidden><button type="button" data-counter-item="standard" title="Base Garama" aria-pressed="false"><img src="basegarama.png" alt="Base Garama" width="42" height="42"></button><button type="button" data-counter-item="rainbow" title="Rainbow Garama" aria-pressed="false"><img src="rainbowgarama.png" alt="Rainbow Garama" width="42" height="42"></button><button type="button" data-counter-item="dragon" title="Dragon Cannelloni" aria-pressed="false"><img src="dragoncannenoli.png" alt="Dragon Cannelloni" width="42" height="42"></button><button type="button" data-counter-item="crown" title="Skibidi" aria-pressed="false"><img src="skibidi.png" alt="Skibidi" width="42" height="42"></button></div></div><output id="mainCounter" class="counter-center" aria-live="polite">+0</output></div><div class="counter-side side-right"><button type="button" data-counter-change="1">+1</button><button type="button" data-counter-change="0.25">+0.25</button><button type="button" data-counter-change="5">+5</button><button type="button" data-counter-change="10">+10</button></div></section>
 
@@ -1631,9 +1631,9 @@
 
     <!-- BOTTOM RIGHT NEWS TICKER BANNER -->
     <div class="news-ticker-bar">
-      <button type="button" class="news-ticker-badge" id="tickerToggle" aria-controls="newsTickerText" aria-pressed="false" aria-label="Pause updates">&#128227; UPDATES</button>
+      <button type="button" class="news-ticker-badge" id="tickerToggle" aria-controls="newsTickerText" aria-pressed="false" aria-label="Pause updates">📢 UPDATES</button>
       <div class="news-ticker-content">
-        <div class="news-ticker-text" id="newsTickerText"><span>Welcome to Offline Dice! &nbsp; • &nbsp; Try the Mentalist background &nbsp; • &nbsp; Join our Discord for updates &nbsp; • &nbsp; Follow our TikTok.</span><span aria-hidden="true">Welcome to Offline Dice! &nbsp; • &nbsp; Try the Mentalist background &nbsp; • &nbsp; Join our Discord for updates &nbsp; • &nbsp; Follow our TikTok.</span></div>
+        <div class="news-ticker-text" id="newsTickerText"><span>🎉 NEW "MENTALIST 😡" BACKGROUND IS NOW LIVE! • 🎲 WELCOME TO OFFLINE DICE — 100% FAIR CSPRNG ROLLS • 🚀 JOIN OUR DISCORD TO APPLY FOR TOP STREAMER LIST! FOLLOW OUR TIKTOK LINKED IN THE BOTTOM OF THE SCREEN! 🍀</span><span aria-hidden="true">🎉 NEW "MENTALIST 😡" BACKGROUND IS NOW LIVE! • 🎲 WELCOME TO OFFLINE DICE — 100% FAIR CSPRNG ROLLS • 🚀 JOIN OUR DISCORD TO APPLY FOR TOP STREAMER LIST! FOLLOW OUR TIKTOK LINKED IN THE BOTTOM OF THE SCREEN! 🍀</span></div>
       </div>
     </div>
   </footer>
@@ -1691,5 +1691,5 @@
 
 
 
-<script src="local.js?v=streamer-controls"></script></body>
+<script src="local.js?v=overlay-reveal"></script></body>
 </html>
