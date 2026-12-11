@@ -49,6 +49,14 @@
   text-align: center;
 }
 
+.vip-streamer-notice:has(+ .site-safety-notice) {
+  margin-bottom: 0;
+}
+
+.vip-streamer-notice + .site-safety-notice {
+  margin-top: 2px;
+}
+
 .vip-notice-pin {
   flex: none;
   font-size: 1.1rem;
