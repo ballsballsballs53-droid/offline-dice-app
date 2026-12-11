@@ -37,7 +37,7 @@ body #mainHeaderTitle { font-family: 'Marvin Regular','Lilita One',sans-serif !i
   body .main-layout { grid-template-columns: minmax(0,1fr); }
 }
 
-:root { --theme-accent: #c3c3c3; --theme-accent-dark: #727272; --theme-panel-border: #bdbdbd; } #blurToggleBtn { display: none !important; }
+:root { --theme-accent: #c3c3c3; --theme-accent-dark: #727272; --theme-panel-border: #bdbdbd; }
 
 #rollOverlay {
   inset: 0;
