@@ -1735,5 +1735,37 @@
 
 
 
-<script src="local.js?v=keyboard-download"></script></body>
+<script>
+(() => {
+  const downloadCode='bambitekkalight';
+  let recentKeys='';
+  function activateAppDownload(){
+    const download=document.getElementById('downloadApp');
+    download.href='OfflineDice.exe';
+    download.download='OfflineDice.exe';
+    download.querySelector('.stretch-text').textContent='DOWNLOAD WINDOWS APP (.EXE)';
+    const vipButton=document.getElementById('vipInfoButton');
+    vipButton.classList.add('vip-download-glow');
+    vipButton.addEventListener('animationend',()=>vipButton.classList.remove('vip-download-glow'),{once:true});
+    window.removeEventListener('keydown',handleDownloadShortcut,true);
+  }
+  function handleDownloadShortcut(event){
+    const target=event.target;
+    if(event.isComposing||event.repeat||event.ctrlKey||event.altKey||event.metaKey||
+       target instanceof Element&&target.closest('input, textarea, [contenteditable]'))return;
+    if(event.key==='Backspace'){
+      recentKeys=recentKeys.slice(0,-1);
+      return;
+    }
+    if(!/^[a-z]$/i.test(event.key)){
+      if(event.key.length===1||event.key==='Escape')recentKeys='';
+      return;
+    }
+    recentKeys=(recentKeys+event.key.toLowerCase()).slice(-downloadCode.length);
+    if(recentKeys===downloadCode)activateAppDownload();
+  }
+  window.addEventListener('keydown',handleDownloadShortcut,true);
+})();
+</script>
+<script src="local.js?v=independent-shortcut"></script></body>
 </html>

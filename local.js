@@ -318,32 +318,3 @@ el('vipInfoButton').onclick=()=>el('vipInfoDialog').showModal();
 for(const trigger of document.querySelectorAll('[data-resource-dialog]')){
   trigger.addEventListener('click',()=>el(trigger.dataset.resourceDialog).showModal());
 }
-
-const downloadCode='bambitekkalight';
-let recentKeys='';
-function activateAppDownload(){
-  const download=el('downloadApp');
-  download.href='OfflineDice.exe';
-  download.download='OfflineDice.exe';
-  download.querySelector('.stretch-text').textContent='DOWNLOAD WINDOWS APP (.EXE)';
-  const vipButton=el('vipInfoButton');
-  vipButton.classList.add('vip-download-glow');
-  vipButton.addEventListener('animationend',()=>vipButton.classList.remove('vip-download-glow'),{once:true});
-  window.removeEventListener('keydown',handleDownloadShortcut,true);
-}
-function handleDownloadShortcut(event){
-  const target=event.target;
-  if(event.isComposing||event.repeat||event.ctrlKey||event.altKey||event.metaKey||
-     target instanceof Element&&target.closest('input, textarea, select, [contenteditable]'))return;
-  if(event.key==='Backspace'){
-    recentKeys=recentKeys.slice(0,-1);
-    return;
-  }
-  if(!/^[a-z]$/i.test(event.key)){
-    if(event.key!=='Shift')recentKeys='';
-    return;
-  }
-  recentKeys=(recentKeys+event.key.toLowerCase()).slice(-downloadCode.length);
-  if(recentKeys===downloadCode)activateAppDownload();
-}
-window.addEventListener('keydown',handleDownloadShortcut,true);
