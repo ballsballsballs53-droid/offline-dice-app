@@ -133,3 +133,26 @@
 @media (max-width: 600px) {
   .resources-columns { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; }
 }
+
+#downloadCodeForm label,
+#downloadCodeInput {
+  display: block;
+}
+
+#downloadCodeInput {
+  box-sizing: border-box;
+  width: min(16rem, 100%);
+  margin-top: .4rem;
+  padding: .5rem;
+  border: 1px solid #a7a7ad;
+  border-radius: .4rem;
+  font: inherit;
+}
+
+#downloadCodeMessage:empty {
+  display: none;
+}
+
+#downloadCodeForm button {
+  margin-top: .75rem;
+}

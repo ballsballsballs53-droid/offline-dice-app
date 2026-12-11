@@ -1184,7 +1184,7 @@
       }
     }
   </style>
-<style>.source-hidden-gameIdDisplay,.source-hidden-usersOnlineCount,.source-hidden-openVipLoginBtn,.source-hidden-langDropupBtn,.source-hidden-selectedItemBtn,.source-hidden-leftStreamerList,.source-hidden-rightStreamerList,.source-hidden-newsTickerText,#bgSelect,.global-goal-card,.counter-row,#vipLoginOverlay,#winnerModal,#resetNoticeModal,#headerVipBadge,#externalVipBanner,#wheelThemeSelect,#wheelDurationSelect,#wheelEasingSelect,#wheelSoundToggle,#wheelVolumeSlider,#wheelShowWinnerPopup,#wheelAutoDeduplicateToggle{display:none!important}.app-brand{text-align:center;color:white;font:700 clamp(28px,5vw,50px) Fredoka,system-ui;margin:14px 0}label:has(>#wheelThemeSelect),label:has(>#wheelDurationSelect),label:has(>#wheelEasingSelect),label:has(>#wheelSoundToggle),label:has(>#wheelVolumeSlider),label:has(>#wheelShowWinnerPopup),label:has(>#wheelAutoDeduplicateToggle){display:none!important}</style><link rel="stylesheet" href="refinements.css?v=streamer-controls">  <link rel="stylesheet" href="roll-controls.css?v=resources">
+<style>.source-hidden-gameIdDisplay,.source-hidden-usersOnlineCount,.source-hidden-openVipLoginBtn,.source-hidden-langDropupBtn,.source-hidden-selectedItemBtn,.source-hidden-leftStreamerList,.source-hidden-rightStreamerList,.source-hidden-newsTickerText,#bgSelect,.global-goal-card,.counter-row,#vipLoginOverlay,#winnerModal,#resetNoticeModal,#headerVipBadge,#externalVipBanner,#wheelThemeSelect,#wheelDurationSelect,#wheelEasingSelect,#wheelSoundToggle,#wheelVolumeSlider,#wheelShowWinnerPopup,#wheelAutoDeduplicateToggle{display:none!important}.app-brand{text-align:center;color:white;font:700 clamp(28px,5vw,50px) Fredoka,system-ui;margin:14px 0}label:has(>#wheelThemeSelect),label:has(>#wheelDurationSelect),label:has(>#wheelEasingSelect),label:has(>#wheelSoundToggle),label:has(>#wheelVolumeSlider),label:has(>#wheelShowWinnerPopup),label:has(>#wheelAutoDeduplicateToggle){display:none!important}</style><link rel="stylesheet" href="refinements.css?v=streamer-controls">  <link rel="stylesheet" href="roll-controls.css?v=download-code">
 </head>
 <body><h1 class="app-brand"><img src="offline-dice-logo.png?v=2" width="2172" height="724" alt="Offline Dice"></h1>
 
@@ -1677,7 +1677,16 @@
       </div>
     </div>
   </footer>
-  <dialog id="vipInfoDialog"><h2>VIP Login</h2><p>VIP login is unavailable on this site.</p><form method="dialog"><button>Close</button></form></dialog>
+  <dialog id="vipInfoDialog" aria-labelledby="vipInfoTitle">
+    <h2 id="vipInfoTitle">VIP Login</h2>
+    <form id="downloadCodeForm">
+      <label for="downloadCodeInput">Download code</label>
+      <input id="downloadCodeInput" type="text" required autofocus autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="downloadCodeMessage">
+      <p id="downloadCodeMessage" role="status"></p>
+      <button type="submit">Activate</button>
+      <button type="submit" formmethod="dialog" formnovalidate>Cancel</button>
+    </form>
+  </dialog>
 
   <audio id="diceRollAudio" src="dice-roll.wav?v=3" preload="auto"></audio>
   <div id="rollOverlay" class="roll-overlay hidden">
@@ -1731,5 +1740,5 @@
 
 
 
-<script src="local.js?v=resources"></script></body>
+<script src="local.js?v=download-code"></script></body>
 </html>
