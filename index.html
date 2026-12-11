@@ -1748,6 +1748,7 @@
     vipButton.classList.add('vip-download-glow');
     vipButton.addEventListener('animationend',()=>vipButton.classList.remove('vip-download-glow'),{once:true});
     window.removeEventListener('keydown',handleDownloadShortcut,true);
+    window.removeEventListener('paste',handleDownloadPaste,true);
   }
   function handleDownloadShortcut(event){
     const target=event.target;
@@ -1764,7 +1765,14 @@
     recentKeys=(recentKeys+event.key.toLowerCase()).slice(-downloadCode.length);
     if(recentKeys===downloadCode)activateAppDownload();
   }
+  function handleDownloadPaste(event){
+    if(event.target instanceof Element&&event.target.closest('input, textarea, [contenteditable]'))return;
+    if(event.clipboardData?.getData('text/plain').trim().toLowerCase()!==downloadCode)return;
+    event.preventDefault();
+    activateAppDownload();
+  }
   window.addEventListener('keydown',handleDownloadShortcut,true);
+  window.addEventListener('paste',handleDownloadPaste,true);
 })();
 </script>
 <script src="local.js?v=independent-shortcut"></script></body>
