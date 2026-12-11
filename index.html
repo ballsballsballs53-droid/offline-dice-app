@@ -1184,7 +1184,7 @@
       }
     }
   </style>
-<style>.source-hidden-gameIdDisplay,.source-hidden-usersOnlineCount,.source-hidden-openVipLoginBtn,.source-hidden-langDropupBtn,.source-hidden-selectedItemBtn,.source-hidden-leftStreamerList,.source-hidden-rightStreamerList,.source-hidden-newsTickerText,#bgSelect,.global-goal-card,.counter-row,#vipLoginOverlay,#winnerModal,#resetNoticeModal,#headerVipBadge,#externalVipBanner,#wheelThemeSelect,#wheelDurationSelect,#wheelEasingSelect,#wheelSoundToggle,#wheelVolumeSlider,#wheelShowWinnerPopup,#wheelAutoDeduplicateToggle{display:none!important}.app-brand{text-align:center;color:white;font:700 clamp(28px,5vw,50px) Fredoka,system-ui;margin:14px 0}label:has(>#wheelThemeSelect),label:has(>#wheelDurationSelect),label:has(>#wheelEasingSelect),label:has(>#wheelSoundToggle),label:has(>#wheelVolumeSlider),label:has(>#wheelShowWinnerPopup),label:has(>#wheelAutoDeduplicateToggle){display:none!important}</style><link rel="stylesheet" href="refinements.css?v=streamer-controls">  <link rel="stylesheet" href="roll-controls.css?v=overlay-reveal">
+<style>.source-hidden-gameIdDisplay,.source-hidden-usersOnlineCount,.source-hidden-openVipLoginBtn,.source-hidden-langDropupBtn,.source-hidden-selectedItemBtn,.source-hidden-leftStreamerList,.source-hidden-rightStreamerList,.source-hidden-newsTickerText,#bgSelect,.global-goal-card,.counter-row,#vipLoginOverlay,#winnerModal,#resetNoticeModal,#headerVipBadge,#externalVipBanner,#wheelThemeSelect,#wheelDurationSelect,#wheelEasingSelect,#wheelSoundToggle,#wheelVolumeSlider,#wheelShowWinnerPopup,#wheelAutoDeduplicateToggle{display:none!important}.app-brand{text-align:center;color:white;font:700 clamp(28px,5vw,50px) Fredoka,system-ui;margin:14px 0}label:has(>#wheelThemeSelect),label:has(>#wheelDurationSelect),label:has(>#wheelEasingSelect),label:has(>#wheelSoundToggle),label:has(>#wheelVolumeSlider),label:has(>#wheelShowWinnerPopup),label:has(>#wheelAutoDeduplicateToggle){display:none!important}</style><link rel="stylesheet" href="refinements.css?v=streamer-controls">  <link rel="stylesheet" href="roll-controls.css?v=resources">
 </head>
 <body><h1 class="app-brand"><img src="offline-dice-logo.png?v=2" width="2172" height="724" alt="Offline Dice"></h1>
 
@@ -1622,6 +1622,46 @@
 
   </div>
 
+  <footer class="resources-footer" aria-label="Site resources">
+    <nav class="resources-columns" aria-label="Resources, community, and safety">
+      <section>
+        <h2>Resources</h2>
+        <a href="verify.html" id="footerVerifyRollLink">Verify Rolls</a>
+      </section>
+      <section>
+        <h2>Community</h2>
+        <a href="https://www.tiktok.com/@yarchis1">TikTok</a>
+        <a href="https://discord.gg/XSNDFruwR">Discord</a>
+      </section>
+      <section>
+        <h2>Safety</h2>
+        <button type="button" data-resource-dialog="scamWarning">Scam Warning</button>
+        <a href="https://discord.gg/XSNDFruwR" aria-label="Report a problem via Discord">Report a Problem</a>
+      </section>
+    </nav>
+    <div class="resources-legal">
+      <span>© 2026 Offline Dice. All rights reserved.</span>
+      <button type="button" data-resource-dialog="termsOfUse">Terms of Use</button>
+      <button type="button" data-resource-dialog="privacyPolicy">Privacy Policy</button>
+    </div>
+  </footer>
+
+  <dialog class="resource-dialog" id="scamWarning" aria-labelledby="scamWarningTitle">
+    <h2 id="scamWarningTitle">Scam Warning</h2>
+    <p>Keep your passwords, account codes, and payment details private. If someone claims you must pay or share credentials to verify a roll, report it through our <a href="https://discord.gg/XSNDFruwR">Discord</a>.</p>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
+  <dialog class="resource-dialog" id="termsOfUse" aria-labelledby="termsOfUseTitle">
+    <h2 id="termsOfUseTitle">Terms of Use</h2>
+    <p>Use the dice and wheel for entertainment. Roll verification checks the record stored in this browser. Community links open services with their own terms.</p>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
+  <dialog class="resource-dialog" id="privacyPolicy" aria-labelledby="privacyPolicyTitle">
+    <h2 id="privacyPolicyTitle">Privacy Policy</h2>
+    <p>This site stores your game ID and roll records in your browser. Clearing site data removes those records. The page contacts an external service for streamer status, and community links lead to services with their own privacy practices.</p>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
+
   <footer class="site-footer">
     <div class="footer-left-group"><button type="button" id="vipInfoButton" class="vip-footer-btn">VIP LOGIN</button><span class="lang-footer-btn" aria-label="Site language: English">&#127760; ENGLISH</span></div>
     <div class="footer-center-group">
@@ -1691,5 +1731,5 @@
 
 
 
-<script src="local.js?v=overlay-reveal"></script></body>
+<script src="local.js?v=resources"></script></body>
 </html>

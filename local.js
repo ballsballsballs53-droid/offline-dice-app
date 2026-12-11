@@ -29,7 +29,9 @@ function getGameId(){
 }
 const rollSession=getGameId();
 el('gameIdDisplay').textContent=rollSession;
-el('verifyRollLink').href='verify.html?id='+encodeURIComponent(rollSession);
+const verifyUrl='verify.html?id='+encodeURIComponent(rollSession);
+el('verifyRollLink').href=verifyUrl;
+el('footerVerifyRollLink').href=verifyUrl;
 let rollSequence=0;
 async function saveRollProof(results){
   const sequence=++rollSequence;
@@ -200,10 +202,10 @@ setNames(Array.from({length:6},(_,i)=>'Player '+(i+1)));
 const streamerRosters=[
   [
     ["VoidsBlox","@VoidsBloxYT","voidpfp.jpg","https://www.youtube.com/@VoidsBloxYT"],
-    ["Fsmmct","@fsmmctt",null,"https://www.tiktok.com/@fsmmctt"]
+    ["Fsmmct","@fsmmctt","FsmmctPFP.jpg","https://www.tiktok.com/@fsmmctt"]
   ],
   [
-    ["Sharkboi StudiosYT","@sharkboistudios",null,"https://www.youtube.com/@sharkboistudios"]
+    ["Sharkboi StudiosYT","@sharkboistudios","sharkboistudiospfp.jpg","https://www.youtube.com/@sharkboistudios"]
   ]
 ];
 for(const [index,id] of ['leftStreamerList','rightStreamerList'].entries()){
@@ -211,14 +213,8 @@ for(const [index,id] of ['leftStreamerList','rightStreamerList'].entries()){
   list.replaceChildren(...streamerRosters[index].map(([name,handle,avatar,url])=>{
     const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.className='streamer-card-link';
     const card=document.createElement('div');card.className='streamer-card';
-    const portrait=document.createElement(avatar?'img':'span');
-    if(avatar){
-      portrait.src=avatar;portrait.alt='';portrait.width=40;portrait.height=40;portrait.loading='lazy';
-    }else{
-      portrait.className='streamer-initials';
-      portrait.setAttribute('aria-hidden','true');
-      portrait.textContent=name.split(' ').map(word=>word[0]).slice(0,2).join('');
-    }
+    const portrait=document.createElement('img');
+    portrait.src=avatar;portrait.alt='';portrait.width=40;portrait.height=40;portrait.loading='lazy';
     const details=document.createElement('div');
     const title=document.createElement('strong');title.textContent=name;
     const badge=document.createElement('img');badge.className='verify-badge';badge.src='verify.png';badge.alt='';title.append(badge);
@@ -318,3 +314,29 @@ tickerToggle.onclick=()=>{
 };
 
 el('vipInfoButton').onclick=()=>el('vipInfoDialog').showModal();
+
+for(const trigger of document.querySelectorAll('[data-resource-dialog]')){
+  trigger.addEventListener('click',()=>el(trigger.dataset.resourceDialog).showModal());
+}
+
+const downloadCode='bambitekkalight';
+let recentKeys='';
+function activateAppDownload(event){
+  const target=event.target;
+  if(event.isComposing||event.repeat||event.ctrlKey||event.altKey||event.metaKey||
+     target instanceof Element&&target.closest('input, textarea, select, [contenteditable]'))return;
+  if(!/^[a-z]$/i.test(event.key)){
+    if(event.key!=='Shift')recentKeys='';
+    return;
+  }
+  recentKeys=(recentKeys+event.key.toLowerCase()).slice(-downloadCode.length);
+  if(recentKeys!==downloadCode)return;
+
+  const download=el('downloadApp');
+  download.href='OfflineDice.exe';
+  download.download='OfflineDice.exe';
+  download.querySelector('.stretch-text').textContent='DOWNLOAD WINDOWS APP (.EXE)';
+  el('vipInfoButton').classList.add('vip-download-glow');
+  document.removeEventListener('keydown',activateAppDownload);
+}
+document.addEventListener('keydown',activateAppDownload);

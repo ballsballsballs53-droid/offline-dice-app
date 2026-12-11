@@ -59,13 +59,77 @@
   text-decoration: underline;
 }
 
-.streamer-card > .streamer-initials {
+.resources-footer {
+  margin-top: clamp(2rem, 6vw, 5rem);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: #fff;
+  color: #171717;
+  font-size: .9rem;
+}
+
+.resources-columns {
   display: grid;
-  place-items: center;
-  flex: 0 0 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: #3d345e;
-  color: #fff;
-  font-weight: 700;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.resources-columns section {
+  display: grid;
+  align-content: start;
+  gap: .55rem;
+}
+
+.resources-columns h2 {
+  margin: 0 0 1.25rem;
+  font-size: 1rem;
+}
+
+.resources-footer a,
+.resources-footer button {
+  width: fit-content;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #4e535d;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.resources-footer a:hover,
+.resources-footer button:hover {
+  text-decoration: underline;
+}
+
+.resources-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1.6rem;
+  margin-top: 3rem;
+  color: #4e535d;
+}
+
+.resource-dialog {
+  max-width: min(32rem, calc(100vw - 2rem));
+  padding: 1.5rem;
+  border: 1px solid #d4d4d4;
+  border-radius: 1rem;
+  color: #171717;
+}
+
+.resource-dialog::backdrop {
+  background: #0009;
+}
+
+#vipInfoButton.vip-download-glow {
+  animation: vip-download-pulse 550ms ease-in-out 3;
+}
+
+@keyframes vip-download-pulse {
+  50% { box-shadow: 0 0 18px 6px #ffd700; }
+}
+
+@media (max-width: 600px) {
+  .resources-columns { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; }
 }
