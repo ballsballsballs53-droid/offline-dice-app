@@ -1,0 +1,43 @@
+#slowRevealBtn,
+#blurToggleBtn {
+  align-self: center;
+  min-width: 10rem;
+}
+
+#diceContainer.dice-blurred {
+  filter: blur(9px);
+}
+
+#diceContainer .dice-slow-reveal {
+  animation: dice-appear 200ms ease-out both;
+}
+
+@keyframes dice-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.vip-streamer-notice {
+  margin: 0.9rem 0;
+  border-radius: 0.75rem;
+  padding: 0.8rem 1rem;
+  background: #fff;
+  color: #161616;
+  text-align: center;
+}
+
+.vip-streamer-notice a {
+  color: #3335aa;
+  text-decoration: underline;
+}
+
+.streamer-card > .streamer-initials {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #3d345e;
+  color: #fff;
+  font-weight: 700;
+}

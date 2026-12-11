@@ -60,11 +60,27 @@ function renderHistory(){
 const rollMessages=["YOU'RE COOKED…","GOOD LUCK :)","AMAZING!","LET'S SEE…","OFFLINE DICE ON TOP!","ROLLING…"];
 const rollImpactTime=1.38;
 let previousRollMessage=-1;
+const slowReveal=el('slowRevealBtn');
+const blurDice=el('blurToggleBtn');
+function configureRollToggle(button,label,onChange){
+  button.addEventListener('click',()=>{
+    const enabled=button.getAttribute('aria-pressed')!=='true';
+    button.setAttribute('aria-pressed',String(enabled));
+    button.classList.toggle('active',enabled);
+    button.textContent=label+(enabled?' ON':' OFF');
+    onChange?.(enabled);
+  });
+}
+configureRollToggle(slowReveal,'SLOW REVEAL');
+configureRollToggle(blurDice,'BLUR',enabled=>{
+  el('diceContainer').classList.toggle('dice-blurred',enabled);
+});
 el('rollBtn').onclick=()=>{
   const audio=el('diceRollAudio');
   const results=Array.from({length:Number(el('diceCount').value)},()=>colors[pick(6)]);
   const button=el('rollBtn'), overlay=el('rollOverlay'), stage=el('overlayDiceContainer');
   const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stagger=slowReveal.getAttribute('aria-pressed')==='true'&&!reduceMotion;
   let revealed=false;
   let fallback;
   let frame;
@@ -72,8 +88,12 @@ el('rollBtn').onclick=()=>{
     if(revealed)return;
     revealed=true;
     overlay.classList.add('hidden');
-    el('diceContainer').replaceChildren(...results.map(([name,color])=>{
+    el('diceContainer').replaceChildren(...results.map(([name,color],index)=>{
       const wrap=document.createElement('div');wrap.className='die-wrapper dice-result-reveal';
+      if(stagger){
+        wrap.classList.add('dice-slow-reveal');
+        wrap.style.animationDelay=(index*350)+'ms';
+      }
       const face=document.createElement('div');face.className='die';face.style.backgroundColor=color;
       const pip=document.createElement('div');pip.className='die-dot';face.append(pip);
       const label=document.createElement('div');label.className='die-label';label.style.color=color;label.textContent=name;
@@ -150,17 +170,32 @@ el('diceType').setAttribute('aria-label','Dice or wheel');
 
 setNames(Array.from({length:6},(_,i)=>'Player '+(i+1)));
 
-const streamerRosters=[[["TKrots","@TKrots","tkrotspfp.jpg","https://www.youtube.com/channel/UCEmyYfFR-ZugJfcf-BgrHLg"],["BloxTapped","@BloxTapped","bloxtappedpfp.jpg","https://www.youtube.com/channel/UCNGosp3MADlWmB6jfJ_0sHw"],["MEDX","@medxlive","medxpfp.jpg","https://www.tiktok.com/@medxlive"],["FROZY","@frozy777","frozy.jpg","https://www.tiktok.com/@frozy777"],["CYOQIELWRLD","@cyoqielwrld","cyoqiewrldpfp.jpg","https://www.tiktok.com/@cyoqielwrlds"],["FortiFacts","@FortiFacts","fortifactspfp.jpg","https://www.youtube.com/@fortifacts"],["VoidsBlox","@VoidsBloxYT","voidpfp.jpg","https://www.youtube.com/@VoidsBloxYT"],["Panda Z Greysen","@PZG","pzgpfp.jpg","https://www.youtube.com/@PZG"]],[["BeanieRot","@BeanieRot","beanierotpfp.jpg","https://www.youtube.com/@BeanieRot"],["Blinder","@BlinderFps","blinderpfp.jpg","https://www.youtube.com/channel/UCY0xyOs3Yd7pCRE6d-ilMSA"],["DRAVENOX","@no1x.zzin0","dravenoxpfp.jpg","https://www.tiktok.com/@no1x.zzin0"],["LIAM KING","@liamking_4000","liamkingpfp.jpg","https://www.tiktok.com/@liamking_4000"],["DARKSON","@dark___son","darksonpfp.jpg","https://www.tiktok.com/@dark___son"],["SIN_YOU85","@sin_you85","sin_you85pfp.jpg","https://www.tiktok.com/@sin_you85"],["sugar stalker","@sugar_stalker","sugarstalkerpfp.jpg","https://www.tiktok.com/@sugar_stalker"],["iceytrades","@Iceytradess","iceytradespfp.jpg","https://www.youtube.com/@Iceytradess"],["Rhinotrades","@rhinotrades2","rhinotradespfp.jpg","https://www.tiktok.com/@rhinotrades2"]]];
+const streamerRosters=[
+  [
+    ["VoidsBlox","@VoidsBloxYT","voidpfp.jpg","https://www.youtube.com/@VoidsBloxYT"],
+    ["Fsmmct","@fsmmctt",null,"https://www.tiktok.com/@fsmmctt"]
+  ],
+  [
+    ["Sharkboi StudiosYT","@sharkboistudios",null,"https://www.youtube.com/@sharkboistudios"]
+  ]
+];
 for(const [index,id] of ['leftStreamerList','rightStreamerList'].entries()){
   const list=el(id);
   list.replaceChildren(...streamerRosters[index].map(([name,handle,avatar,url])=>{
     const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.className='streamer-card-link';
     const card=document.createElement('div');card.className='streamer-card';
-    const portrait=document.createElement('img');portrait.src=avatar;portrait.alt='';portrait.width=40;portrait.height=40;portrait.loading='lazy';
+    const portrait=document.createElement(avatar?'img':'span');
+    if(avatar){
+      portrait.src=avatar;portrait.alt='';portrait.width=40;portrait.height=40;portrait.loading='lazy';
+    }else{
+      portrait.className='streamer-initials';
+      portrait.setAttribute('aria-hidden','true');
+      portrait.textContent=name.split(' ').map(word=>word[0]).slice(0,2).join('');
+    }
     const details=document.createElement('div');
     const title=document.createElement('strong');title.textContent=name;
     const badge=document.createElement('img');badge.className='verify-badge';badge.src='verify.png';badge.alt='';title.append(badge);
-    const username=document.createElement('span');username.textContent=handle;
+    const username=document.createElement('span');username.className='streamer-handle';username.textContent=handle;
     details.append(title,username);card.append(portrait,details);link.append(card);return link;
   }));
 }
@@ -216,7 +251,7 @@ renderCounter();
 const liveStatusUrl='https://offline-dice-verify-default-rtdb.europe-west1.firebasedatabase.app/streamer_live_status.json';
 const streamerLists=['leftStreamerList','rightStreamerList'].map(id=>[...el(id).children]);
 const normalizeHandle=value=>value.toLowerCase().replace(/[^a-z0-9]/g,'');
-const streamerAliases={no1xzzin0:['dravenox','no1xzzin0'],liamking4000:['liamking'],pzg:['pandazgreysen']};
+
 function showLiveStreamers(status){
   const now=Date.now();
   const active=new Set(Object.entries(status??{}).filter(([,entry])=>{
@@ -226,8 +261,8 @@ function showLiveStreamers(status){
   }).map(([handle])=>normalizeHandle(handle)));
   for(const links of streamerLists){
     for(const link of links){
-      const handle=normalizeHandle(link.querySelector('.streamer-card span').textContent);
-      const live=[handle,...(streamerAliases[handle]??[])].some(key=>active.has(key));
+      const handle=normalizeHandle(link.querySelector('.streamer-handle').textContent);
+      const live=active.has(handle);
       link.firstElementChild.classList.toggle('is-live',live);
       const name=link.querySelector('strong').textContent;
       link.setAttribute('aria-label',live?name+' (live)':name);
