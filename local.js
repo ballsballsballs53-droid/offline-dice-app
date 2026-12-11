@@ -1,5 +1,5 @@
 const el=id=>document.getElementById(id);
-for(const id of ['usersOnlineCount','bgSelect','leftStreamerList','rightStreamerList'])el(id)?.parentElement?.classList.add('source-hidden-'+id);
+for(const id of ['bgSelect','leftStreamerList','rightStreamerList'])el(id)?.parentElement?.classList.add('source-hidden-'+id);
 const palettes={neon:['#ec4eff','#27f8d3','#89fa31','#4a8bff'],pastel:['#fabbd8','#b4e4ff','#c9ebaf','#e4c2ff'],gold:['#f9d774','#dba640','#ffedac','#c98c24'],monochrome:['#aeb5c2','#8591a5','#d8deea','#6e7c91']};
 const colors=[['Red','#ff0000'],['Orange','#ffa500'],['Yellow','#ffd700'],['Green','#008000'],['Blue','#0000ff'],['Purple','#800080']];
 function pick(n){const a=new Uint32Array(1),limit=2**32-(2**32%n);do{crypto.getRandomValues(a)}while(a[0]>=limit);return a[0]%n;}
@@ -183,8 +183,41 @@ document.querySelectorAll('.wheel-action-btn').forEach((button,i)=>button.onclic
 spin.onclick=()=>{const list=names(),chosen=pick(list.length),start=angle,tau=Math.PI*2,goal=-Math.PI/2-(chosen+.5)*tau/list.length,distance=3*tau+((goal-start)%tau+tau)%tau;busy=true;box.disabled=true;result.textContent='';const duration=Number(el('wheelDurationSelect').value)*1000;const easing={smooth:3,bouncy:5,sudden:1}[el('wheelEasingSelect').value];const controls=[...el('wheelGameView').querySelectorAll('button,input,select,textarea')];controls.forEach(control=>control.disabled=true);const began=performance.now();function frame(now){const p=matchMedia('(prefers-reduced-motion: reduce)').matches?1:Math.min(1,(now-began)/duration);angle=start+distance*(1-(1-p)**easing);draw();if(p<1){requestAnimationFrame(frame);return;}busy=false;controls.forEach(control=>control.disabled=false);result.textContent='Winner: '+list[chosen];if(el('wheelRemoveOnWin').checked){list.splice(chosen,1);setNames(list);}else draw();}requestAnimationFrame(frame);};
 draw();
 
+const onlineCount=el('usersOnlineCount');
+const onlineMinimum=430;
+const onlineMaximum=474;
+const onlineStep=3;
+let simulatedOnline=Number(onlineCount.textContent);
+setInterval(()=>{
+  let direction=pick(2)===0?-1:1;
+  const candidate=simulatedOnline+direction*onlineStep;
+  if(candidate<onlineMinimum||candidate>onlineMaximum)direction=-direction;
+  simulatedOnline+=direction*onlineStep;
+  onlineCount.textContent=simulatedOnline;
+},10000);
+
+const worldRollCount=el('globalDiceCount');
+const worldRollGoal=500000;
+const goalStartedAt=Date.now();
+const goalRefreshMs=30000;
+const goalCycleMs=24*60*60*1000;
+const formatGoalCount=new Intl.NumberFormat('en-US');
+setInterval(()=>{
+  const elapsed=Date.now()-goalStartedAt;
+  const cycleElapsed=elapsed%goalCycleMs;
+  const initialRolls=elapsed<goalCycleMs?360412:0;
+  const total=Math.min(worldRollGoal,initialRolls+12*Math.floor(cycleElapsed/goalRefreshMs));
+  const percent=total/worldRollGoal*100;
+  worldRollCount.textContent=formatGoalCount.format(total);
+  el('globalGoalPercent').textContent=Math.floor(percent)+'%';
+  const bar=el('goalProgressBar');
+  bar.style.width=percent+'%';
+  bar.setAttribute('aria-valuenow',String(total));
+  el('goalHoursRemaining').textContent=Math.ceil((goalCycleMs-cycleElapsed)/3600000);
+},goalRefreshMs);
+
 const background=el('bgSelect');
-background.replaceChildren(...[["sabblack.png","BLACK"],["sabblue.png","BLUE"],["sabgreen.png","GREEN"],["sabyellow.png","YELLOW"],["sabred.png","RED"],["sabpurple.png","PURPLE"],["saborange.png","ORANGE"],["ronaldobackground.png","RONALDO"],["lapeacebackground.png","LA PEACE"],["darkfantasy.png","DARK FANTASY"],["dessertbackground.png","DESSERT"],["sasukebackground.png","SASUKE"],["mentalistbackground.png","MENTALIST"],["rickmortybackground.png","CHILLING RICK"]].map(([file,label])=>new Option(label,file)));
+background.replaceChildren(...[["sabblack.png","BLACK"],["sabblue.png","BLUE"],["sabgreen.png","GREEN"],["sabyellow.png","YELLOW"],["sabred.png","RED"],["sabpurple.png","PURPLE"],["saborange.png","ORANGE"],["ronaldobackground.png","RONALDO"],["lapeacebackground.png","LA PEACE"],["darkfantasy.png","DARK FANTASY"],["dessertbackground.png","DESSERT"],["sasukebackground.png","SASUKE"],["mentalistbackground.png","MENTALIST"],["rickmortybackground.png","CHILLING RICK"],["luffy-christmas.webp","LUFFY CHRISTMAS"]].map(([file,label])=>new Option(label,file)));
 background.setAttribute('aria-label','Background theme');
 background.onchange=()=>{document.body.style.setProperty('--app-background', 'url("themes/'+background.value+'")');};
 background.onchange();

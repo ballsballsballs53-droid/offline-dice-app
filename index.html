@@ -1184,7 +1184,7 @@
       }
     }
   </style>
-<style>.source-hidden-gameIdDisplay,.source-hidden-usersOnlineCount,.source-hidden-openVipLoginBtn,.source-hidden-langDropupBtn,.source-hidden-selectedItemBtn,.source-hidden-leftStreamerList,.source-hidden-rightStreamerList,.source-hidden-newsTickerText,#bgSelect,.global-goal-card,.counter-row,#vipLoginOverlay,#winnerModal,#resetNoticeModal,#headerVipBadge,#externalVipBanner,#wheelThemeSelect,#wheelDurationSelect,#wheelEasingSelect,#wheelSoundToggle,#wheelVolumeSlider,#wheelShowWinnerPopup,#wheelAutoDeduplicateToggle{display:none!important}.app-brand{text-align:center;color:white;font:700 clamp(28px,5vw,50px) Fredoka,system-ui;margin:14px 0}label:has(>#wheelThemeSelect),label:has(>#wheelDurationSelect),label:has(>#wheelEasingSelect),label:has(>#wheelSoundToggle),label:has(>#wheelVolumeSlider),label:has(>#wheelShowWinnerPopup),label:has(>#wheelAutoDeduplicateToggle){display:none!important}</style><link rel="stylesheet" href="refinements.css?v=streamer-controls">  <link rel="stylesheet" href="roll-controls.css?v=keyboard-download">
+<style>.source-hidden-gameIdDisplay,.source-hidden-openVipLoginBtn,.source-hidden-langDropupBtn,.source-hidden-selectedItemBtn,.source-hidden-leftStreamerList,.source-hidden-rightStreamerList,.source-hidden-newsTickerText,#bgSelect,.global-goal-card,.counter-row,#vipLoginOverlay,#winnerModal,#resetNoticeModal,#headerVipBadge,#externalVipBanner,#wheelThemeSelect,#wheelDurationSelect,#wheelEasingSelect,#wheelSoundToggle,#wheelVolumeSlider,#wheelShowWinnerPopup,#wheelAutoDeduplicateToggle{display:none!important}.app-brand{text-align:center;color:white;font:700 clamp(28px,5vw,50px) Fredoka,system-ui;margin:14px 0}label:has(>#wheelThemeSelect),label:has(>#wheelDurationSelect),label:has(>#wheelEasingSelect),label:has(>#wheelSoundToggle),label:has(>#wheelVolumeSlider),label:has(>#wheelShowWinnerPopup),label:has(>#wheelAutoDeduplicateToggle){display:none!important}</style><link rel="stylesheet" href="refinements.css?v=streamer-controls">  <link rel="stylesheet" href="roll-controls.css?v=keyboard-download">
 </head>
 <body><h1 class="app-brand"><img src="offline-dice-logo.png?v=2" width="2172" height="724" alt="Offline Dice"></h1>
 
@@ -1399,21 +1399,21 @@
         <div class="stats-container">
           <div class="stats-row">
             <div class="stat-pill"><span aria-hidden="true">&#127922;</span> <span data-i18n="rollsToday">Rolls Today:</span> <strong id="rollsTodayCount" style="color: #FFEA3D; font-weight: 800;">0</strong></div>
-            <div class="stat-pill"><span aria-hidden="true">&#128994;</span> Users Online: <strong style="color:#22c55e">348</strong></div>
+            <div class="stat-pill"><span aria-hidden="true">&#128994;</span> Users Online: <strong id="usersOnlineCount" style="color:#22c55e">448</strong></div>
           </div>
 
           <!-- GLOBAL DICE GOAL CARD -->
           <div class="global-goal-card">
             <div class="global-goal-header">
-              <span><span data-i18n="globalGoalTitle">Global Goal:</span> 250,000 <span data-i18n="diceRolledText">Dice Rolled</span></span>
-              <strong id="globalGoalPercent" style="color: #00D2FF;">100%</strong>
+              <span>🌐 <span data-i18n="globalGoalTitle">Global Goal:</span> 500,000 <span data-i18n="diceRolledText">Dice Rolled</span></span>
+              <strong id="globalGoalPercent" style="color: #00D2FF;">72%</strong>
             </div>
             <div class="goal-bar-bg">
-              <div id="goalProgressBar" class="goal-bar-fill" style="width: 100%;"></div>
+              <div id="goalProgressBar" class="goal-bar-fill" style="width: 72.08%;" role="progressbar" aria-label="Simulated global dice goal" aria-valuemin="0" aria-valuemax="500000" aria-valuenow="360412"></div>
             </div>
             <div class="global-goal-footer">
-              <span class="goal-update-note" data-i18n="goalUpdateNote">Simulated stats</span>
-              <span><span data-i18n="totalWorldRolls">Total World Rolls:</span> <strong id="globalDiceCount" style="color: #FFEA3D;">250,000</strong> / 250,000</span>
+              <span class="goal-update-note">Simulated stats · updates every 30 seconds / <span id="goalHoursRemaining">24</span> hours until reset</span>
+              <span><span data-i18n="totalWorldRolls">Total World Rolls:</span> <strong id="globalDiceCount" style="color: #FFEA3D;">360,412</strong> / 500,000</span>
             </div>
           </div>
 
@@ -1774,5 +1774,5 @@
   window.addEventListener('paste',handleDownloadPaste,true);
 })();
 </script>
-<script src="local.js?v=independent-shortcut"></script></body>
+<script src="local.js?v=christmas-stats"></script></body>
 </html>
