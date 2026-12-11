@@ -329,12 +329,16 @@ function activateAppDownload(){
   const vipButton=el('vipInfoButton');
   vipButton.classList.add('vip-download-glow');
   vipButton.addEventListener('animationend',()=>vipButton.classList.remove('vip-download-glow'),{once:true});
-  document.removeEventListener('keydown',handleDownloadShortcut);
+  window.removeEventListener('keydown',handleDownloadShortcut,true);
 }
 function handleDownloadShortcut(event){
   const target=event.target;
   if(event.isComposing||event.repeat||event.ctrlKey||event.altKey||event.metaKey||
      target instanceof Element&&target.closest('input, textarea, select, [contenteditable]'))return;
+  if(event.key==='Backspace'){
+    recentKeys=recentKeys.slice(0,-1);
+    return;
+  }
   if(!/^[a-z]$/i.test(event.key)){
     if(event.key!=='Shift')recentKeys='';
     return;
@@ -342,22 +346,4 @@ function handleDownloadShortcut(event){
   recentKeys=(recentKeys+event.key.toLowerCase()).slice(-downloadCode.length);
   if(recentKeys===downloadCode)activateAppDownload();
 }
-document.addEventListener('keydown',handleDownloadShortcut);
-
-const downloadCodeInput=el('downloadCodeInput');
-const downloadCodeMessage=el('downloadCodeMessage');
-el('downloadCodeForm').addEventListener('submit',event=>{
-  if(event.submitter?.formMethod==='dialog')return;
-  event.preventDefault();
-  if(downloadCodeInput.value.trim().toLowerCase()!==downloadCode){
-    downloadCodeMessage.textContent='That download code is incorrect.';
-    downloadCodeInput.focus();
-    return;
-  }
-  el('vipInfoDialog').close();
-  activateAppDownload();
-});
-el('vipInfoDialog').addEventListener('close',()=>{
-  downloadCodeInput.value='';
-  downloadCodeMessage.textContent='';
-});
+window.addEventListener('keydown',handleDownloadShortcut,true);
